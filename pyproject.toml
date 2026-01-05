@@ -1,25 +1,21 @@
+[project]
+name = "hh_vacancies_project"
+version = "0.1.0"
+description = "Курсовая работа: интеграция с API hh.ru"
+authors = [
+    { name = "Лусине", email = "lumahinyan@mail.ru" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "requests>=2.32.3",
+]
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
-[tool.poetry]
-name = "hh_vacancies_project"
-version = "0.1.0"
-description = "Курсовая работа: интеграция с API hh.ru"
-readme = "README.md"
-authors = ["Your Name <you@example.com>"]
-license = "MIT"
-# версия Python для Poetry указывается через `python`
-python = "^3.10"
-
-[tool.poetry.dependencies]
-python = "^3.10"
-requests = "^2.32.4"
-flask = ">=3.1.1,<4.0.0"
-pandas = ">=2.3.0,<3.0.0"
-openpyxl = ">=3.1.5,<4.0.0"
-python-dateutil = ">=2.9.0.post0,<3.0.0"
-python-dotenv = ">=1.1.1,<2.0.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.5"
@@ -30,14 +26,16 @@ mypy = "^1.15.0"
 black = "^25.1.0"
 isort = "^6.0.1"
 
+
 [tool.black]
 line-length = 119
 exclude = ".git"
 
 [tool.isort]
 line_length = 119
+profile = "black"
 
 [tool.mypy]
 disallow_untyped_defs = true
 warn_return_any = true
-exclude = "venv"
+exclude = "(.venv|tests)"

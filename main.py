@@ -3,7 +3,11 @@ from src.files.json_saver import JSONSaver
 from src.vacancies.vacancy import Vacancy
 
 
-def user_interaction():
+def user_interaction() -> None:
+    """
+    Функция взаимодействия с пользователем через консоль.
+    Позволяет искать и фильтровать вакансии.
+    """
     hh_api = HeadHunterAPI()
     json_saver = JSONSaver()
 

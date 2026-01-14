@@ -16,6 +16,11 @@ class JSONSaver(BaseFileConnector):
             file_path.write_text(json.dumps([]), encoding="utf-8")
 
     def add_vacancy(self, vacancy: Vacancy) -> None:
+        """
+            Добавляет вакансию в JSON-файл, если такой вакансии ещё нет.
+
+            :param vacancy: Объект вакансии
+            """
         data = self._load_data()
         if not any(v["url"] == vacancy.to_dict()["url"] for v in data):
             data.append(vacancy.to_dict())
@@ -43,6 +48,7 @@ class JSONSaver(BaseFileConnector):
         self._save_data(data)
 
     def _load_data(self) -> List[dict]:
+        """Загружает данные из JSON-файла."""
         with open(self.__filename, "r", encoding="utf-8") as f:
             return json.load(f)
 

@@ -17,10 +17,10 @@ class JSONSaver(BaseFileConnector):
 
     def add_vacancy(self, vacancy: Vacancy) -> None:
         """
-            Добавляет вакансию в JSON-файл, если такой вакансии ещё нет.
+        Добавляет вакансию в JSON-файл, если такой вакансии ещё нет.
 
-            :param vacancy: Объект вакансии
-            """
+        :param vacancy: Объект вакансии
+        """
         data = self._load_data()
         if not any(v["url"] == vacancy.to_dict()["url"] for v in data):
             data.append(vacancy.to_dict())
